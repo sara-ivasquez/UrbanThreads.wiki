@@ -1,3 +1,3 @@
 - [Entregable](./Entregable)
-- [Guía de estilo de programación](./Guia de estilo de programacion)
-- [Reglas de programación](./Reglas de programacion)
+- [Guía de estilo de programación](./Guia-de-estilo-de-programacion)
+- [Reglas de programación](./Reglas-de-programacion)

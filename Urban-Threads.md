@@ -1,4 +1,4 @@
-# Urban Threads
+
 
 Urban Threads es una tienda virtual de ropa urbana desarrollada en Laravel, 
 dirigida tanto a hombres como a mujeres. La plataforma permite a los usuarios 

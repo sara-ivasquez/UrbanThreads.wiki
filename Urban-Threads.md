@@ -10,5 +10,5 @@ pedidos de forma sencilla e intuitiva.
 ## Integrantes
 
 - Sara Isabel Vasquez
-- Nicol Franchesca Gracia
+- Nicol Franchesca Garcia
 - Jacobo Montes Castaño

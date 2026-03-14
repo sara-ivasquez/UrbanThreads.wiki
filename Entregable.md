@@ -1,12 +1,11 @@
-# Entregable
 
-## 1. Logo del equipo
+## 1. Logo
 
 <img width="400" height="300" alt="Logo Urban Threads" src="https://github.com/user-attachments/assets/bcea6cd9-a587-4117-9147-0e90c28d98e8" />
 
 ---
 
-## 2. Modelo verbal definitivo
+## 2. Quienes somos 
 
 Urban Threads es una tienda en línea diseñada para personas apasionadas por la moda urbana, que ofrece una amplia variedad de prendas y accesorios de estilo urbano para hombre y mujer. La plataforma permite a los usuarios explorar colecciones organizadas por género y tipo de prenda, gestionar un carrito de compras y realizar pedidos de manera sencilla e intuitiva.
 

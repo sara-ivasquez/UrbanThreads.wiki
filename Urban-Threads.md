@@ -11,4 +11,4 @@ pedidos de forma sencilla e intuitiva.
 
 - Sara Isabel Vasquez
 - Nicol Franchesca Gracia
-- Jacobo 
+- Jacobo Montes Castaño

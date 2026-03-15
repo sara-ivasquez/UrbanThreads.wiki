@@ -72,7 +72,9 @@ aprobado y fusionado (**merge**) con la rama `main`.
 
 ### Estándares de Código
 -Todo el código subido debe cumplir con el estándar de Laravel Pint.
+
 -Si el código no cumple con este estándar, GitHub Actions bloqueará la subida y devolverá un error.
+
 -Asegúrate de ejecutar Laravel Pint localmente antes de subir tus cambios para evitar inconvenientes.
 ### Backlog y Asignaciones
 Cada desarrollador tendrá asignadas las funcionalidades que debe implementar en el Backlog del Proyecto.

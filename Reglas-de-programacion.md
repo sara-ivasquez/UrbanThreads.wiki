@@ -370,3 +370,90 @@ Route::post('/save', 'App\Http\Controllers\ProductController@save')->name('produ
 
 #### 6. No importar lo que no se utiliza
 No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.
+
+---
+
+### Vistas
+
+#### 1. Formato de las vistas
+Todas las vistas deben estar en formato `.blade.php`.
+```
+resources/views/home.blade.php
+```
+
+---
+
+#### 2. Extensión del layout
+- Las vistas en la carpeta principal `views` deben extender de `layouts.app`. (excepto las que están en admin, partials y layouts)
+- Las vistas en la carpeta `admin` deben extender de `layouts.admin`.
+```php
+@extends('layouts.app')
+
+@section('content')
+    <!-- Contenido de la vista -->
+@endsection
+```
+
+---
+
+#### 3. Evitar lógica en las vistas
+- No se debe usar PHP (consultas MySQL o lógica compleja) dentro de las vistas.
+- No abrir ni cerrar etiquetas PHP directamente en las vistas.
+
+> ⚠️ Toda lógica debe manejarse en controladores, servicios o repositorios.
+
+---
+
+#### 4. Localización de textos
+No se debe "quemar" texto directamente en las vistas. En su lugar, se debe utilizar el sistema de localización de Laravel.
+Los mensajes deben definirse en los archivos de idioma dentro de resources/lang.
+Para llamar un mensaje en una vista Blade, se usa la función __().
+```php
+<p>{{ __('messages.userCreated') }}</p>
+```
+
+Ejemplo de archivo de idioma:
+```php
+// resources/lang/es/messages.php
+return [
+    'userCreated' => 'Usuario creado exitosamente',
+];
+```
+
+> ✅ Excepción: no es necesario usar localización para información extraída de variables u objetos.
+
+---
+
+#### 5. Indentación en HTML
+El código HTML en las vistas debe usar una indentación de cuatro espacios.
+```html
+<div>
+    <p>{{ __('messages.welcome') }}</p>
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+</div>
+```
+
+---
+
+#### 6. Nombramiento de carpetas y archivos
+Las carpetas y archivos en `resources/views` deben nombrarse en **singular** y en **minúsculas**.
+```
+resources/views/product/show.blade.php
+```
+
+---
+
+#### 7. Evitar repetición de nombres
+Los archivos dentro de carpetas de vistas no deben repetir el nombre de la carpeta.
+```
+✅ Correcto:   resources/views/product/add.blade.php
+❌ Incorrecto: resources/views/product/addProduct.blade.php
+```
+
+---
+
+#### 8. No importar lo que no se utiliza
+No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.

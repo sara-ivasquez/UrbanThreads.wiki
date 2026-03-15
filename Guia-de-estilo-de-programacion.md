@@ -1,4 +1,3 @@
-# Guía de estilo de programación
 
 ## ¿Qué es Laravel Pint?
 

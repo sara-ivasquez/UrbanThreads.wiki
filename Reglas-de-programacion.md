@@ -77,3 +77,96 @@ aprobado y fusionado (**merge**) con la rama `main`.
 -Asegúrate de ejecutar Laravel Pint localmente antes de subir tus cambios para evitar inconvenientes.
 ### Backlog y Asignaciones
 Cada desarrollador tendrá asignadas las funcionalidades que debe implementar en el Backlog del Proyecto.
+
+---
+
+## ✅ Buenas Prácticas
+
+### 🎮 Controladores
+
+#### 1. Tipado de funciones
+Todas las funciones del controlador deben tener definidos los tipados de las 
+variables de entrada y salida.
+```php
+public function show(int $id): View
+{
+    // Lógica de la función
+}
+```
+
+---
+
+#### 2. Paso de datos a vistas
+Para pasar datos a una vista se debe usar un arreglo asociativo llamado 
+`viewData` y retornarlo con el método `with`.
+```php
+$viewData = [];
+$viewData['field'] = 'data';
+
+return view('view.name')->with('viewData', $viewData);
+```
+
+---
+
+#### 3. Tipado de respuestas específicas
+Para tipar una redirección se debe importar en la cabecera y usarlo como tipo de salida.
+```php
+use Illuminate\Http\RedirectResponse;
+
+public function redirect(): RedirectResponse
+{
+    return redirect()->route('route.name');
+}
+```
+
+---
+
+#### 4. Responsabilidad del controlador
+El controlador debe funcionar únicamente como intermediario entre la vista y 
+los demás componentes. Consultas MySQL o verificación de datos no deben 
+implementarse directamente en el controlador; deben delegarse a modelos o requests.
+
+---
+
+#### 5. Llamado estándar de vistas
+La forma estándar para retornar una vista es:
+```php
+return view('view.name');
+```
+
+---
+
+#### 6. No dejar echo ni dd() en producción
+No debe haber `echo` ni `dd()` en los métodos al momento de hacer un Pull Request.
+
+---
+
+#### 7. Nombramiento de variables
+El nombramiento de variables debe seguir el formato **camelCase**.
+```php
+$productName = 'Laptop';
+$userAge = 25;
+```
+
+---
+
+#### 8. Evitar repetición de nombres en funciones
+Las funciones dentro de un controlador no deben repetir el nombre de la clase.
+```php
+// ✅ Correcto
+public function show(): View { }
+
+// ❌ Incorrecto
+public function showProduct(): View { }
+```
+
+---
+
+#### 9. No importar lo que no se utiliza
+No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.
+
+---
+
+#### 10. No usar lógica reutilizable en controladores
+No se debe definir lógica reutilizable en los controladores. Si es necesario, 
+se deben usar clases de utilidades.

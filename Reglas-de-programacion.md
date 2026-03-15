@@ -82,7 +82,7 @@ Cada desarrollador tendrá asignadas las funcionalidades que debe implementar en
 
 ## ✅ Buenas Prácticas
 
-### 🎮 Controladores
+### Controladores
 
 #### 1. Tipado de funciones
 Todas las funciones del controlador deben tener definidos los tipados de las 
@@ -173,7 +173,7 @@ se deben usar clases de utilidades.
 
 ---
 
-### 🗄️ Modelos
+###  Modelos
 
 #### 1. Relación con tablas
 Todas las tablas en la base de datos deben tener un modelo relacionado que represente su estructura y lógica.
@@ -322,4 +322,53 @@ $userAge = 25;
 ---
 
 #### 10. No importar lo que no se utiliza
+No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.
+
+---
+
+### Rutas
+
+#### 1. Formato de rutas
+Las rutas deben seguir el formato string para definir el controlador y el método.
+```php
+Route::get('/', 'App\Http\Controllers\HomeController@index')->name('home.index');
+```
+
+---
+
+#### 2. Evitar repetición de código
+Para evitar repetir código, se recomienda almacenar en una variable string la parte de la ruta que se repita en varias rutas. Ejemplo:
+```php
+$homeControllerRoute = 'App\Http\Controllers\HomeController';
+Route::get('/', $homeControllerRoute . '@index')->name('home.index');
+```
+
+---
+
+#### 3. Responsabilidad del archivo de rutas
+El archivo de rutas solo debe encargarse del nombramiento de la ruta y siempre debe apuntar a un controlador.
+
+> ⚠️ No debe realizar funciones adicionales como pasar variables o ejecutar lógica.
+
+---
+
+#### 4. Rutas para eliminación
+Las rutas que lleven a un controlador con la función de eliminar deben usar el método `delete`.
+```php
+Route::delete('/delete/{id}', 'App\Http\Controllers\ProductController@delete')
+    ->name('product.delete');
+```
+
+---
+
+#### 5. Rutas para formularios
+Las rutas que vengan de formularios deben usar el método `post`.
+```php
+Route::post('/save', 'App\Http\Controllers\ProductController@save')
+    ->name('product.save');
+```
+
+---
+
+#### 6. No importar lo que no se utiliza
 No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.

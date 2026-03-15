@@ -151,11 +151,11 @@ $userAge = 30;
 
 #### 8. Evitar repetición de nombres en funciones
 Las funciones dentro de un controlador no deben repetir el nombre de la clase.
-// <span style="color:green">Correcto</span>
+<span style="color:green"><strong>Correcto</strong></span>
 ```php
 public function show(): View { }
 ```
-// <span style="color:red">Incorrecto</span>
+<span style="color:red"><strong>Incorrecto</strong></span>
 ```php
 public function showProduct(): View { }
 ```
@@ -302,12 +302,12 @@ public function setCategory(Category $category): void
 
 #### 8. Uso de getters y setters
 Todos los accesos a atributos de un modelo deben realizarse mediante getters y setters en cualquier parte del proyecto.
-// <span style="color:green">Correcto</span>
+<span style="color:green"><strong>Correcto</strong></span>
 ```php
 
 $productName = $product->getTitle();
 ```
-// <span style="color:red">Incorrecto>
+<span style="color:red"><strong>Incorrecto</strong></span>
 ```php
 $productName = $product->title;
 ```
@@ -450,11 +450,11 @@ resources/views/product/show.blade.php
 
 #### 7. Evitar repetición de nombres
 Los archivos dentro de carpetas de vistas no deben repetir el nombre de la carpeta.
-<span style="color:green">Correcto</span> 
+<span style="color:green"><strong>Correcto</strong></span>
 ```
  resources/views/product/add.blade.php
 ```
-<span style="color:red">Incorrecto</span> 
+<span style="color:red"><strong>Incorrecto</strong></span>
 ```
  resources/views/product/addProduct.blade.php
 ```

@@ -170,3 +170,156 @@ No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archi
 #### 10. No usar lógica reutilizable en controladores
 No se debe definir lógica reutilizable en los controladores. Si es necesario, 
 se deben usar clases de utilidades.
+
+---
+
+### 🗄️ Modelos
+
+#### 1. Relación con tablas
+Todas las tablas en la base de datos deben tener un modelo relacionado que represente su estructura y lógica.
+
+---
+
+#### 2. Seeders y Factories
+Cada modelo debe tener un seeder o factory relacionado para facilitar la generación de datos de prueba.
+```php
+// database/factories/ProductFactory.php
+class ProductFactory extends Factory
+{
+    protected $model = Product::class;
+
+    public function definition()
+    {
+        return [
+            'title' => $this->faker->sentence,
+            'description' => $this->faker->paragraph,
+            'price' => $this->faker->randomFloat(2, 10, 1000),
+        ];
+    }
+}
+```
+
+---
+
+#### 3. Documentación de atributos
+Al inicio de cada clase modelo se debe incluir un comentario que describa todos los atributos, separando primitivos y no primitivos con un espacio.
+```php
+/**
+ * PRODUCT ATTRIBUTES
+ * $this->attributes['id'] - int - contiene la clave primaria del producto
+ * $this->attributes['title'] - string - contiene el título del producto
+ * $this->attributes['description'] - string - contiene la descripción del producto
+ * $this->attributes['created_at'] - timestamp - contiene la fecha de creación
+ * $this->attributes['updated_at'] - timestamp - contiene la fecha de actualización
+ *
+ * $this->orders - Order[] - contiene las órdenes asociadas
+ * $this->reviews - Review[] - contiene las reseñas asociadas
+ */
+```
+
+---
+
+#### 4. Uso de `$fillable`
+El modelo debe contar con `protected $fillable` para definir los campos asignables masivamente.
+```php
+protected $fillable = [
+    'title',
+    'description',
+];
+```
+
+---
+
+#### 5. Funciones GET y SET
+Todos los atributos del modelo deben contar con un getter y setter, excepto los que se asignan automáticamente en la base de datos como `id`.
+```php
+public function getTitle(): string
+{
+    return $this->attributes['title'];
+}
+
+public function setTitle(string $title): void
+{
+    $this->attributes['title'] = $title;
+}
+```
+
+---
+
+#### 6. Getters para timestamps
+Se deben crear getters para `created_at` y `updated_at`.
+```php
+public function getCreatedAt(): string
+{
+    return $this->attributes['created_at'];
+}
+
+public function getUpdatedAt(): string
+{
+    return $this->attributes['updated_at'];
+}
+```
+
+---
+
+#### 7. Relaciones entre modelos
+Si el modelo está relacionado con otros, se deben implementar las funciones `hasMany` y `belongsTo` con su tipado correspondiente, además de getters y setters para cada relación.
+```php
+// Definición de relaciones
+public function reviews(): HasMany
+{
+    return $this->hasMany(Review::class);
+}
+
+public function category(): BelongsTo
+{
+    return $this->belongsTo(Category::class);
+}
+
+// Getters y setters de relaciones
+public function getReviews(): Collection
+{
+    return $this->reviews;
+}
+
+public function setReviews(Collection $reviews): void
+{
+    $this->reviews = $reviews;
+}
+
+public function getCategory(): Category
+{
+    return $this->category;
+}
+
+public function setCategory(Category $category): void
+{
+    $this->category = $category;
+}
+```
+
+---
+
+#### 8. Uso de getters y setters
+Todos los accesos a atributos de un modelo deben realizarse mediante getters y setters en cualquier parte del proyecto.
+```php
+// ✅ Correcto
+$productName = $product->getTitle();
+
+// ❌ Incorrecto
+$productName = $product->title;
+```
+
+---
+
+#### 9. Nombramiento de variables
+El nombramiento de variables debe seguir el formato **camelCase**.
+```php
+$productName = 'Laptop';
+$userAge = 25;
+```
+
+---
+
+#### 10. No importar lo que no se utiliza
+No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.

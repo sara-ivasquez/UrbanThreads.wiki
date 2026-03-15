@@ -33,9 +33,6 @@ que se está desarrollando.
 **Ejemplos:**
 - `feature-login`
 - `feature-registro-usuario`
-- `feature-carrito-compras`
-- `feature-listado-productos`
-
 ---
 
 ### 4. Desarrollo de la funcionalidad
@@ -73,3 +70,10 @@ La arquitecta del proyecto será la encargada de revisar el Pull Request.
 ### 7. Integración al proyecto
 Si el código cumple con los requisitos y pasa la revisión, el Pull Request será 
 aprobado y fusionado (**merge**) con la rama `main`.
+
+### Estándares de Código
+-Todo el código subido debe cumplir con el estándar de Laravel Pint.
+-Si el código no cumple con este estándar, GitHub Actions bloqueará la subida y devolverá un error.
+-Asegúrate de ejecutar Laravel Pint localmente antes de subir tus cambios para evitar inconvenientes.
+### Backlog y Asignaciones
+Cada desarrollador tendrá asignadas las funcionalidades que debe implementar en el Backlog del Proyecto.

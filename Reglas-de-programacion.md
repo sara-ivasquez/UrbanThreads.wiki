@@ -109,7 +109,7 @@ return view('view.name')->with('viewData', $viewData);
 ---
 
 #### 3. Tipado de respuestas específicas
-Para tipar una redirección se debe importar en la cabecera y usarlo como tipo de salida.
+Para tipar la salida de una ruta se debe importar en la cabecera y luego en el tipado de salida se debe indicar el RedirectResponse.
 ```php
 use Illuminate\Http\RedirectResponse;
 
@@ -123,21 +123,21 @@ public function redirect(): RedirectResponse
 
 #### 4. Responsabilidad del controlador
 El controlador debe funcionar únicamente como intermediario entre la vista y 
-los demás componentes. Consultas MySQL o verificación de datos no deben 
-implementarse directamente en el controlador; deben delegarse a modelos o requests.
+los demás Aplicaciones. Consultas MySQL o verificación de datos no deben 
+hacerse directamente en el controlador; deben llamarse desde el controlador y implementarse en modelos o requests.
 
 ---
 
 #### 5. Llamado estándar de vistas
-La forma estándar para retornar una vista es:
+La forma estándar para llamar una vista es:
 ```php
 return view('view.name');
 ```
 
 ---
 
-#### 6. No dejar echo ni dd() en producción
-No debe haber `echo` ni `dd()` en los métodos al momento de hacer un Pull Request.
+#### 6. No dejar echo ni dd() en version final
+No debe haber `echo` ni `dd()` en los métodos de los controladores al momento de hacer un Pull Request.
 
 ---
 
@@ -145,7 +145,7 @@ No debe haber `echo` ni `dd()` en los métodos al momento de hacer un Pull Reque
 El nombramiento de variables debe seguir el formato **camelCase**.
 ```php
 $productName = 'Laptop';
-$userAge = 25;
+$userAge = 30;
 ```
 
 ---

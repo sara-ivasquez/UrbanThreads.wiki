@@ -1,4 +1,3 @@
-# Reglas de programación
 
 ## 🔄 Flujo de trabajo del proyecto
 

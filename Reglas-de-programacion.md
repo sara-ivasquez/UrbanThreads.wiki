@@ -1,5 +1,5 @@
 
-## 🔄 Flujo de trabajo del proyecto
+##  Flujo de trabajo del proyecto
 
 Para el desarrollo de la tienda online se utilizará un flujo de trabajo basado 
 en GitHub con Forks, Branches y Pull Requests, con el objetivo de organizar el 
@@ -12,7 +12,7 @@ funcionalidades sean revisadas antes de integrarse al proyecto principal.
 El proyecto tendrá un repositorio principal administrado por la arquitecta del 
 proyecto. La rama `main` contendrá únicamente código estable y funcional del sistema.
 
-> ⚠️ Ningún integrante del equipo podrá hacer cambios directamente en la rama `main`.
+>  Ningún integrante del equipo podrá hacer cambios directamente en la rama `main`.
 
 ---
 
@@ -79,7 +79,7 @@ Cada desarrollador tendrá asignadas las funcionalidades que debe implementar en
 
 ---
 
-## ✅ Buenas Prácticas
+## Buenas Prácticas
 
 ### Controladores
 
@@ -152,10 +152,10 @@ $userAge = 30;
 #### 8. Evitar repetición de nombres en funciones
 Las funciones dentro de un controlador no deben repetir el nombre de la clase.
 ```php
-// ✅ Correcto
+// <span style="color:green">Correcto</span>
 public function show(): View { }
 
-// ❌ Incorrecto
+// <span style="color:red">Incorrecto</span>
 public function showProduct(): View { }
 ```
 
@@ -302,10 +302,10 @@ public function setCategory(Category $category): void
 #### 8. Uso de getters y setters
 Todos los accesos a atributos de un modelo deben realizarse mediante getters y setters en cualquier parte del proyecto.
 ```php
-// ✅ Correcto
+// <span style="color:green">Correcto</span>
 $productName = $product->getTitle();
 
-// ❌ Incorrecto
+// <span style="color:red">Incorrecto>
 $productName = $product->title;
 ```
 
@@ -347,7 +347,7 @@ Route::get('/', $homeControllerRoute . '@index')->name('home.index');
 #### 3. Responsabilidad del archivo de rutas
 El archivo de rutas solo debe encargarse del nombramiento de la ruta y siempre debe apuntar a un controlador.
 
-> ⚠️ No debe realizar funciones adicionales como pasar variables o ejecutar lógica.
+>  No debe realizar funciones adicionales como pasar variables o ejecutar lógica.
 
 ---
 
@@ -399,7 +399,7 @@ resources/views/home.blade.php
 - No se debe usar PHP (consultas MySQL o lógica compleja) dentro de las vistas.
 - No abrir ni cerrar etiquetas PHP directamente en las vistas.
 
-> ⚠️ Toda lógica debe manejarse en controladores, servicios o repositorios.
+> Toda lógica debe manejarse en controladores, servicios o repositorios.
 
 ---
 
@@ -419,7 +419,7 @@ return [
 ];
 ```
 
-> ✅ Excepción: no es necesario usar localización para información extraída de variables u objetos.
+> Excepción: no es necesario usar localización para información extraída de variables u objetos.
 
 ---
 
@@ -448,8 +448,8 @@ resources/views/product/show.blade.php
 #### 7. Evitar repetición de nombres
 Los archivos dentro de carpetas de vistas no deben repetir el nombre de la carpeta.
 ```
-✅ Correcto:   resources/views/product/add.blade.php
-❌ Incorrecto: resources/views/product/addProduct.blade.php
+<span style="color:green">Correcto</span>  resources/views/product/add.blade.php
+<span style="color:red">Incorrecto</span> resources/views/product/addProduct.blade.php
 ```
 
 ---

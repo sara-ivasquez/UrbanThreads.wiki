@@ -355,8 +355,7 @@ El archivo de rutas solo debe encargarse del nombramiento de la ruta y siempre d
 #### 4. Rutas para eliminación
 Las rutas que lleven a un controlador con la función de eliminar deben usar el método `delete`.
 ```php
-Route::delete('/delete/{id}', 'App\Http\Controllers\ProductController@delete')
-    ->name('product.delete');
+Route::delete('/delete/{id}', 'App\Http\Controllers\ProductController@delete')->name('product.delete');
 ```
 
 ---
@@ -364,8 +363,7 @@ Route::delete('/delete/{id}', 'App\Http\Controllers\ProductController@delete')
 #### 5. Rutas para formularios
 Las rutas que vengan de formularios deben usar el método `post`.
 ```php
-Route::post('/save', 'App\Http\Controllers\ProductController@save')
-    ->name('product.save');
+Route::post('/save', 'App\Http\Controllers\ProductController@save')->name('product.save');
 ```
 
 ---

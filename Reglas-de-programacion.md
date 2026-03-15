@@ -457,3 +457,14 @@ Los archivos dentro de carpetas de vistas no deben repetir el nombre de la carpe
 
 #### 8. No importar lo que no se utiliza
 No debe haber ningún `use` que no esté siendo utilizado dentro del mismo archivo.
+
+---
+
+### Reglas para archivos
+
+#### 1. Nombramiento de archivos para controladores y factories
+Los archivos de controladores y factories deben nombrarse con la primera letra en mayúscula, haciendo referencia al modelo o componente.
+```
+app/Http/Controllers/ProductController.php
+database/factories/UserFactory.php
+```

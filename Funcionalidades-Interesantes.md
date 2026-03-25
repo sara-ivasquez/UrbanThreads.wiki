@@ -14,7 +14,7 @@ El administrador puede ver todas las órdenes realizadas por los clientes, inclu
 
 **Ubicación en el código:**
 - Vista: `resources/views/admin/order/index.blade.php`
-- Controlador: `app/Http/Controllers/Admin/OrderController.php` (línea 1)
+- Controlador: `app/Http/Controllers/Admin/OrderController.php` 
 - Modelo: `app/Models/Order.php` (método `getAllOrdersWithDetails`)
 
 ---

@@ -22,5 +22,5 @@ Esta propuesta busca reunir en un solo lugar todo lo que un amante de la moda ur
 ---
 
 ## 4. Diagrama de arquitectura
-<img width="1400" height="788" alt="Añade algo de texto" src="https://github.com/user-attachments/assets/c440e31e-a551-412b-88e3-cd1aafec9ae0" />
+<img width="1200" height="675" alt="Añade algo de texto" src="https://github.com/user-attachments/assets/c440e31e-a551-412b-88e3-cd1aafec9ae0" />
 

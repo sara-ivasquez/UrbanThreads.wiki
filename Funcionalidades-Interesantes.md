@@ -9,13 +9,13 @@ Permite al usuario buscar productos por nombre desde el listado de la tienda, fi
 
 ---
 
-### 2. Carrito de compras
-Sistema de carrito basado en sesiones de Laravel que permite agregar productos con su cantidad, visualizar el total a pagar y confirmar la compra. Al confirmar, se descuenta el budget del usuario, se reduce el stock y se genera una orden con todos los items.
+### 2. Visualización de órdenes para despachar
+El administrador puede ver todas las órdenes realizadas por los clientes, incluyendo el nombre del cliente, su dirección de entrega, los productos comprados con sus cantidades y el total de cada orden, facilitando el proceso de despacho.
 
 **Ubicación en el código:**
-- Vista: `resources/views/cart/index.blade.php`
-- Controlador: `app/Http/Controllers/CartController.php` 
-- Lógica de compra: `app/Utils/Purchase.php` 
+- Vista: `resources/views/admin/order/index.blade.php`
+- Controlador: `app/Http/Controllers/Admin/OrderController.php` (línea 1)
+- Modelo: `app/Models/Order.php` (método `getAllOrdersWithDetails`)
 
 ---
 

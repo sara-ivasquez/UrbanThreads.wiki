@@ -29,3 +29,5 @@ Esta propuesta busca reunir en un solo lugar todo lo que un amante de la moda ur
     style="max-width: 100%; height: auto;"
   />
 </p>
+
+<img width="580" height="383" alt="image" src="https://github.com/user-attachments/assets/1064bb8e-a5fa-4314-bf14-549df26142cf" />

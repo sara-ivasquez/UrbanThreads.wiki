@@ -22,9 +22,4 @@ Esta propuesta busca reunir en un solo lugar todo lo que un amante de la moda ur
 ---
 
 ## 4. Diagrama de arquitectura
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/21e7049f-afb5-4181-ada7-b6a9d37f07e0" 
-       alt="Diagrama de arquitectura Laravel"
-       style="max-width: 900px; width: 100%; height: auto;">
-</p>
-
+<img width="1920" height="1080" alt="Añade algo de texto (2)" src="https://github.com/user-attachments/assets/363c4d26-e346-4f83-8506-35427bf856e1" />
